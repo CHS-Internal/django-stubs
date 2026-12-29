@@ -9,6 +9,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.db import models
 from django.db.models import QuerySet
 from django.db.models.base import Model
+from django.db.models.fields.related_descriptors import ManyToManyDescriptor
 from django.db.models.manager import EmptyManager
 from django.utils.functional import _StrOrPromise
 from typing_extensions import TypeVar
@@ -57,6 +58,8 @@ class Group(models.Model):
 
     name: models.CharField[str | int, str]
     permissions = models.ManyToManyField(Permission)
+    # From `PermissionsMixin.groups`: absent only where no installed user model extends it.
+    user_set: ClassVar[ManyToManyDescriptor[PermissionsMixin, Model]]
     def natural_key(self) -> tuple[str]: ...
 
 class UserManager(BaseUserManager[_UserType]):

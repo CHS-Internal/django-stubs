@@ -6,6 +6,12 @@
 
 This package contains [type stubs](https://www.python.org/dev/peps/pep-0561/) and a custom mypy plugin to provide more precise static types and type inference for Django framework. Django uses some Python "magic" that makes having precise types for some code patterns problematic. This is why we need this project. The final goal is to be able to get precise types for most common patterns.
 
+> **CHS-Internal fork.** django-stubs releases plus a few declarations the CHS hub needs under
+> [ty](https://github.com/astral-sh/ty); `tests/assert_type/test_chs_additions.py` lists them all.
+> `master` mirrors upstream and our commits sit on `chs`. To take an upstream release: merge its tag into `chs`,
+> set `version` to `<release>+chs.<n>`, run `uv lock`, push, and once CI passes push an annotated tag of the same name.
+> The tag builds the wheel and attaches it to a GitHub release, which is what the hub installs. Nothing goes to PyPI.
+
 ## Supported type checkers
 
 - mypy: full and complete support with multiple advanced features with our custom mypy plugin, checked in CI

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - chs
       # Renovate "automerge" branches -- there is no PR, so branch tests are used instead
       - "renovate/lock-file-maintenance"
   pull_request:

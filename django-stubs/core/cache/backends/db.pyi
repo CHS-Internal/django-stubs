@@ -18,6 +18,7 @@ class Options:
 
 class BaseDatabaseCache(BaseCache):
     cache_model_class: Any
+    _table: str
     def __init__(self, table: str, params: dict[str, Any]) -> None: ...
 
 class DatabaseCache(BaseDatabaseCache):

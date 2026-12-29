@@ -1,0 +1,31 @@
+name: chs-release
+
+# Replaces upstream's release.yml, which publishes to PyPI.
+on:
+  push:
+    tags:
+      - '*\+chs.*'  # a bare + is a quantifier here
+
+permissions:
+  contents: write
+
+jobs:
+  wheel:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - name: Install uv & Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          python-version: "3.13"
+      - name: The tag must name the version being built
+        run: test "$(uv version --short --frozen)" = "$GITHUB_REF_NAME"
+      - name: Build
+        run: uv build --wheel --package=django-stubs
+      - name: Attach the wheel to a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.whl --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

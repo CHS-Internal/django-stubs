@@ -27,6 +27,9 @@ class HttpResponseBase:
     cookies: SimpleCookie
     closed: bool
     headers: ResponseHeaders
+    # Set by the `django.views.decorators.csp` decorators, read by `ContentSecurityPolicyMiddleware`.
+    _csp_config: Mapping[str, Any]
+    _csp_ro_config: Mapping[str, Any]
     def __init__(
         self,
         content_type: str | None = ...,

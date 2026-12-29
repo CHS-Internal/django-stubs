@@ -24,6 +24,8 @@ class _DjangoConfLazyObject(LazyObject[Any]):
 
 class LazySettings(_DjangoConfLazyObject):
     SETTINGS_MODULE: str
+    # As `Any`, `ForeignKey(settings.AUTH_USER_MODEL, null=True)` matches every overload, the deprecated one included.
+    AUTH_USER_MODEL: str
     @property
     def configured(self) -> bool: ...
     def configure(self, default_settings: object = ..., **options: object) -> None: ...
